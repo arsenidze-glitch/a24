@@ -1,14 +1,27 @@
-import Link from 'next/link'
-import { ArrowRight, Leaf, LockKeyhole, UserRound } from 'lucide-react'
+import { Heart, Leaf, PackageCheck, Truck } from 'lucide-react'
+import { Breadcrumbs } from '@/components/breadcrumbs'
+import { LoginForm } from '@/components/login-form'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata = { title: 'Вхід до кабінету — A24' }
+export const metadata = pageMetadata({ title: 'Вхід до особистого кабінету', description: 'Вхід і реєстрація в особистому кабінеті A24.', path: '/login', noindex: true })
 
 export default function LoginPage() {
   return <main id="main" className="shell route-main">
-    <nav className="breadcrumbs" aria-label="Хлібні крихти"><Link href="/">Головна</Link><span aria-hidden="true">/</span><span aria-current="page">Вхід</span></nav>
+    <Breadcrumbs items={[{ name: 'Головна', path: '/' }, { name: 'Особистий кабінет', path: '/login' }]} />
     <div className="login-grid">
-      <section className="login-brand"><Leaf size={39} strokeWidth={1.5} /><div><p className="section-kicker">ОСОБИСТИЙ КАБІНЕТ</p><h1>Ваш простір щоденної турботи.</h1><p>Особистий кабінет — місце для ваших замовлень і контактних даних після підключення облікових записів.</p></div></section>
-      <section className="shop-panel login-panel" aria-labelledby="login-heading"><span className="category-icon"><UserRound size={22} /></span><h2 id="login-heading">Вхід до кабінету</h2><p>У цій версії облікові записи не підключені. Вводити пошту або пароль не потрібно.</p><div className="login-note"><LockKeyhole size={20} /> Вхід і реєстрація поки недоступні.</div><Link className="primary-action" href="/catalog">Продовжити без входу <ArrowRight size={18} /></Link></section>
+      <section className="login-brand" aria-labelledby="login-brand-title">
+        <Leaf size={39} strokeWidth={1.5} aria-hidden="true" />
+        <div>
+          <p className="section-kicker">ОСОБИСТИЙ КАБІНЕТ</p>
+          <h1 id="login-brand-title">Ваш простір щоденної турботи.</h1>
+          <ul className="login-benefits">
+            <li><PackageCheck size={18} aria-hidden="true" /> Історія та статус замовлень</li>
+            <li><Truck size={18} aria-hidden="true" /> Збережені адреси доставки</li>
+            <li><Heart size={18} aria-hidden="true" /> Обрані товари</li>
+          </ul>
+        </div>
+      </section>
+      <LoginForm />
     </div>
   </main>
 }

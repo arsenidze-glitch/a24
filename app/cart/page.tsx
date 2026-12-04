@@ -1,4 +1,5 @@
-import { CartPageContent } from '@/components/order-flow'
+import { permanentRedirect } from 'next/navigation'
 
-export const metadata = { title: 'Кошик — A24' }
-export default function CartPage() { return <CartPageContent /> }
+export default function CartPage() {
+  permanentRedirect('/checkout')
+}
