@@ -19,7 +19,9 @@ async function resolve({ params, searchParams }: Props) {
   const entry = slug ? getCategory(slug) : undefined
   if (slug && !entry) notFound()
   const state = parseCatalogState(await searchParams)
-  return { slug, entry, state }
+  const result = queryCatalog(slug, state)
+  if (state.page > result.pages) notFound()
+  return { slug, entry, state, result }
 }
 
 export async function generateMetadata(props: Props) {
@@ -33,8 +35,7 @@ export async function generateMetadata(props: Props) {
 }
 
 export default async function CatalogPage(props: Props) {
-  const { slug, entry, state } = await resolve(props)
-  const result = queryCatalog(slug, state)
+  const { slug, entry, state, result } = await resolve(props)
   const basePath = catalogPath(slug)
   const heading = state.q ? `Результати пошуку «${state.q}»` : state.sale && !slug ? 'Акції' : entry?.name ?? 'Каталог'
   const crumbs: Crumb[] = [{ name: 'Головна', path: '/' }, { name: 'Каталог', path: '/catalog' }, ...(entry ? [{ name: entry.name, path: basePath }] : [])]
