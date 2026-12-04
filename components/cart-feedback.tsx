@@ -77,10 +77,10 @@ export function CartFeedback() {
       <h2 id="cart-feedback-title">Додано до кошика</h2>
       <button type="button" className="icon-button" aria-label="Закрити підтвердження" onClick={() => dialog.current?.close()}><X size={20} aria-hidden="true" /></button>
     </div>
-    <p id="cart-feedback-description"><strong>{current.productName}</strong> у кошику. Бажаєте оформити замовлення чи продовжити покупки?</p>
+    <p id="cart-feedback-description"><strong>{current.productName}</strong>{current.variantLabel && ` (${current.variantLabel})`} у кошику. Бажаєте оформити замовлення чи продовжити покупки?</p>
     <div className="cart-feedback-actions">
       <button type="button" className="icon-button" onClick={() => dialog.current?.close()}>Продовжити покупки</button>
-      <Link href="/cart" className="primary-action" onNavigate={() => dismissAddition()}>Оформити замовлення <ArrowRight size={17} aria-hidden="true" /></Link>
+      <Link href="/checkout" className="primary-action" onNavigate={() => dismissAddition()}>Оформити замовлення <ArrowRight size={17} aria-hidden="true" /></Link>
     </div>
   </dialog>
 }
