@@ -34,7 +34,11 @@ export function ProductPurchase({ product }: { product: Product }) {
           const optionAvailable = variantInStock(product, option)
           return <label key={option.id} className={optionAvailable ? undefined : 'is-unavailable'}>
             <input type="radio" name={`variant-${product.id}`} value={option.id} checked={option.id === variant.id} onChange={() => { setVariantId(option.id); setQuantity(1) }} />
-            <span><strong>{option.label}</strong><span>{optionAvailable ? money(option.price) : 'Немає'}</span></span>
+            <span>
+              <strong>{option.label}</strong>
+              <span>{optionAvailable ? money(option.price) : 'Немає'}</span>
+              {optionAvailable && <span className="pack-stock"><CircleCheck size={13} aria-hidden="true" /> В наявності</span>}
+            </span>
           </label>
         })}
       </div>
@@ -44,7 +48,7 @@ export function ProductPurchase({ product }: { product: Product }) {
         {money(variant.price)}
         {discount > 0 && <><s>{money(variant.oldPrice!)}</s><span className="discount-badge">−{discount}%</span></>}
       </p>
-      <p className={`stock-status${available ? '' : ' is-out'}`}>{available ? <><CircleCheck size={17} aria-hidden="true" /> В наявності</> : <><CircleX size={17} aria-hidden="true" /> Немає в наявності</>}</p>
+      {variants.length <= 1 && <p className={`stock-status${available ? '' : ' is-out'}`}>{available ? <><CircleCheck size={17} aria-hidden="true" /> В наявності</> : <><CircleX size={17} aria-hidden="true" /> Немає в наявності</>}</p>}
     </div>
     <div className="purchase-actions">
       <Quantity value={selected} max={Math.max(1, remaining)} label={product.name} decrement={() => setQuantity(selected - 1)} increment={() => setQuantity(selected + 1)} />
