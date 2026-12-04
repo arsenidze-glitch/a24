@@ -16,6 +16,7 @@ export async function generateMetadata({ params, searchParams }: Props) {
   const brand = getBrand((await params).slug)
   if (!brand) return {}
   const state = parseCatalogState(await searchParams)
+  if (state.page > queryCatalog(undefined, { ...state, brands: [brand.slug] }).pages) notFound()
   return pageMetadata({
     title: `${brand.name} — купити продукцію бренду${state.page > 1 ? ` — сторінка ${state.page}` : ''}`,
     description: `${brand.description.slice(0, 140)} Доставка по Україні.`,
@@ -29,6 +30,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
   if (!brand) notFound()
   const state = { ...parseCatalogState(await searchParams), brands: [brand.slug] }
   const result = queryCatalog(undefined, state)
+  if (state.page > result.pages) notFound()
   const scope = products.filter(product => product.brand === brand.slug)
   const prices = scope.map(product => product.price)
   const forms = [...new Set(scope.map(product => product.form))]
