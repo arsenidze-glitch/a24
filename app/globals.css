@@ -449,6 +449,7 @@ html:has(.filter-drawer[open]) { overflow: hidden; }
 .stock-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .stock-status.is-out { color: var(--muted-foreground); }
 .product-pack-options label.is-unavailable > span { opacity: .45; text-decoration: line-through; }
+.product-pack-options .pack-stock { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; color: var(--primary); font-size: 12px; font-weight: 700; }
 .buy-button { flex: 1 1 200px; justify-content: center; }
 .buy-button:disabled { opacity: .5; cursor: not-allowed; }
 .product-perks { flex-direction: column; gap: 8px; }
